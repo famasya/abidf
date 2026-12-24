@@ -77,10 +77,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body>
-        <div className="max-w-4xl mx-auto min-h-screen flex flex-col">
+      <body className="bg-white text-zinc-900 antialiased">
+        <div className="mx-auto flex min-h-screen max-w-3xl flex-col px-6 sm:px-8">
           <Header />
-          <main className="flex-1 px-4 lg:px-0">{children}</main>
+          <main className="flex-1 py-10 sm:py-14">{children}</main>
           <Footer />
         </div>
         <Scripts />

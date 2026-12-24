@@ -1,26 +1,34 @@
 import { Link } from "@tanstack/react-router";
 
 const links = [
-  { to: "/", label: "home" },
-  { to: "/about", label: "about" },
-  { to: "/automagic", label: "automagic" },
-  { to: "/writings", label: "writings" },
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/automagic", label: "Automagic" },
+  { to: "/writings", label: "Writings" },
 ];
+
 export default function Header() {
   return (
-    <header className="flex gap-2 bg-white text-black justify-between pt-4 mb-4 border-b border-zinc-200 flex-col md:flex-row items-center md:items-start">
-      <Link to="/">
-        <h1 className="text-lg text-sky-900 font-medium p-0 bg-sky-50 rounded-lg hover:bg-sky-100 px-2">
-          Abid Famasya
-        </h1>
+    <header className="flex flex-col gap-4 border-b border-zinc-200/80 py-6 sm:flex-row sm:items-center sm:justify-between">
+      <Link
+        to="/"
+        className="text-[15px] font-semibold tracking-tight text-zinc-900 transition-colors hover:text-zinc-600"
+      >
+        Abid Famasya
       </Link>
-      <nav className="flex flex-row">
+      <nav aria-label="Primary" className="flex flex-wrap items-center gap-6">
         {links.map((link) => (
           <Link
             key={link.to}
             to={link.to}
-            activeProps={{ className: "border-b border-sky-700!" }}
-            className="bg-white px-4 py-1 hover:bg-zinc-50 border-white"
+            activeOptions={{ exact: link.to === "/" }}
+            activeProps={{
+              className: "text-zinc-900 font-medium",
+            }}
+            inactiveProps={{
+              className: "text-zinc-500 hover:text-zinc-900",
+            }}
+            className="text-sm transition-colors"
           >
             {link.label}
           </Link>

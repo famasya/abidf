@@ -45,48 +45,71 @@ export const Route = createFileRoute("/writings/")({
   component: BlogIndex,
 });
 
+function formatDate(dateStr: string) {
+  return new Date(dateStr).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
 function BlogIndex() {
   const posts = Route.useLoaderData();
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Writings</h1>
+    <div className="space-y-10">
+      <header className="space-y-2">
+        <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
+          Writings
+        </h1>
+        <p className="text-[15px] text-zinc-500">
+          Notes on healthtech, NLP research, and building small software.
+        </p>
+      </header>
+
       {posts.length === 0 ? (
-        <p className="text-gray-500">No posts yet.</p>
+        <p className="text-sm text-zinc-500">No posts yet.</p>
       ) : (
-        <ul className="space-y-1">
+        <ul className="divide-y divide-zinc-200/80 border-y border-zinc-200/80">
           {posts.map((post: Post) => {
             const alt = getAlternatePost(post);
             return (
-              <li key={post.slug}>
-                <Link
-                  to="/writings/$slug"
-                  params={{ slug: post.slug }}
-                  className="block hover:bg-gray-50 p-3 rounded-lg transition-colors hover:no-underline! border border-white hover:border-gray-200"
-                >
-                  <div className="flex items-center gap-2">
-                    <h2 className="text-lg font-medium">{post.title}</h2>
-                    <span className="text-[10px] font-semibold tracking-wide uppercase bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded">
+              <li
+                key={post.slug}
+                className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+              >
+                <div className="min-w-0 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      to="/writings/$slug"
+                      params={{ slug: post.slug }}
+                      className="text-[16px] font-medium text-zinc-900 transition-colors hover:text-zinc-600"
+                    >
+                      {post.title}
+                    </Link>
+                    <span className="rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-zinc-600">
                       {LANG_LABELS[post.lang]}
                     </span>
                     {alt && (
                       <Link
                         to="/writings/$slug"
                         params={{ slug: alt.slug }}
-                        className="text-[10px] font-semibold tracking-wide uppercase bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded hover:bg-gray-200 hover:no-underline!"
+                        className="rounded border border-transparent px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-zinc-400 transition-colors hover:border-zinc-200 hover:bg-zinc-50 hover:text-zinc-700"
                       >
                         {LANG_LABELS[alt.lang]}
                       </Link>
                     )}
                   </div>
-                  <time className="text-sm text-gray-500">
-                    {new Date(post.created_at).toLocaleDateString("en-US", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
-                  </time>
-                </Link>
+                  {post.description && (
+                    <p className="text-sm leading-relaxed text-zinc-500">{post.description}</p>
+                  )}
+                </div>
+                <time
+                  dateTime={post.created_at}
+                  className="shrink-0 text-sm tabular-nums text-zinc-500"
+                >
+                  {formatDate(post.created_at)}
+                </time>
               </li>
             );
           })}

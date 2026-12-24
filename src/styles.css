@@ -3,64 +3,112 @@
 @import "@fontsource-variable/ibm-plex-sans";
 @import "@fontsource-variable/source-code-pro";
 
-body {
-  @apply m-0;
-  font-family: "IBM Plex Sans", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html {
+    background-color: #ffffff;
+    color: #18181b;
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply m-0 bg-white text-zinc-900 selection:bg-slate-200 selection:text-slate-900;
+  }
+
+  code,
+  pre {
+    font-family: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-slate-600 rounded-sm;
+  }
 }
 
-code {
-  font-family: "Source Code Pro", monospace;
+.inline-link {
+  @apply text-slate-900 underline decoration-zinc-300 underline-offset-4 transition-colors hover:decoration-slate-900;
 }
 
-main p {
-  @apply tracking-wide;
+.section-label {
+  @apply text-xs font-medium uppercase tracking-[0.14em] text-zinc-500;
 }
 
-main a {
-  @apply text-amber-700 hover:underline;
+.prose {
+  @apply text-[16px] leading-[1.78] text-zinc-700;
 }
 
-main h1 {
-  @apply text-xl font-medium;
-}
-
-#experience h1 {
-  @apply border-b border-zinc-300 mb-1 hover:bg-zinc-100 font-semibold text-lg;
-}
-
-article header h1 {
-  @apply text-3xl font-bold;
-}
-
-.prose pre {
-  @apply bg-zinc-100 p-2 rounded text-sm my-2 border border-zinc-200;
-}
-
-.prose code {
-  @apply bg-zinc-100 border border-zinc-300 px-1 rounded text-sm;
+.prose > *:first-child {
+  @apply mt-0;
 }
 
 .prose p {
-  @apply mb-5 leading-relaxed;
+  @apply mb-5;
+}
+
+.prose strong {
+  @apply font-semibold text-zinc-900;
+}
+
+.prose em {
+  @apply italic;
+}
+
+.prose a {
+  @apply text-slate-900 underline decoration-zinc-300 underline-offset-4 transition-colors hover:decoration-slate-900;
 }
 
 .prose h1 {
-  @apply text-2xl font-bold mb-1 mt-6;
+  @apply text-2xl font-semibold tracking-tight text-zinc-900 mt-10 mb-4 leading-snug;
 }
 
 .prose h2 {
-  @apply text-xl font-bold mb-1 mt-4;
+  @apply text-xl font-semibold tracking-tight text-zinc-900 mt-10 mb-3 leading-snug;
 }
 
 .prose h3 {
-  @apply text-lg font-bold mb-1 mt-3;
+  @apply text-lg font-semibold tracking-tight text-zinc-900 mt-8 mb-2.5 leading-snug;
 }
 
 .prose h4,
 .prose h5,
 .prose h6 {
-  @apply text-base font-bold mb-1;
+  @apply text-base font-semibold text-zinc-900 mt-6 mb-2;
 }
 
+.prose ul {
+  @apply list-disc pl-6 mb-5 space-y-1.5 marker:text-zinc-400;
+}
+
+.prose ol {
+  @apply list-decimal pl-6 mb-5 space-y-1.5 marker:text-zinc-400;
+}
+
+.prose li {
+  @apply pl-1;
+}
+
+.prose blockquote {
+  @apply border-l-2 border-zinc-300 pl-4 my-6 italic text-zinc-600;
+}
+
+.prose hr {
+  @apply border-0 border-t border-zinc-200 my-10;
+}
+
+.prose pre {
+  @apply bg-zinc-50 text-zinc-800 p-4 rounded-lg text-[13px] leading-relaxed my-6 overflow-x-auto border border-zinc-200;
+}
+
+.prose pre code {
+  @apply bg-transparent border-0 p-0 text-inherit;
+}
+
+.prose code {
+  @apply bg-zinc-100 text-zinc-800 px-1.5 py-0.5 rounded text-[0.875em];
+}
+
+.prose img {
+  @apply rounded-lg border border-zinc-200 my-6 max-w-full h-auto;
+}

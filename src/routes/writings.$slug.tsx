@@ -4,6 +4,7 @@ import { getPostBySlug, getAlternatePost } from "../utils/writings";
 
 const LANG_LABELS: Record<string, string> = { en: "EN", id: "ID" };
 const LANG_LOCALES: Record<string, string> = { en: "en_US", id: "id_ID" };
+const LANG_NAMES: Record<string, string> = { en: "English", id: "Bahasa Indonesia" };
 
 export const Route = createFileRoute("/writings/$slug")({
   loader: ({ params }) => {
@@ -88,10 +89,18 @@ export const Route = createFileRoute("/writings/$slug")({
       };
     }
 
-    return { meta, links, scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }] };
+    return {
+      meta,
+      links,
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
+    };
   },
   component: BlogPost,
-  errorComponent: ({ error }) => <div>Error: {error.message}</div>,
+  errorComponent: ({ error }) => (
+    <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-6 text-sm text-zinc-700">
+      Error: {error.message}
+    </div>
+  ),
 });
 
 // ---------------------------------------------------------------------------
@@ -137,39 +146,48 @@ function BlogPost() {
   const alt = getAlternatePost(post);
 
   return (
-    <article className="space-y-6">
-      <nav className="text-sm text-gray-500 flex items-center gap-1 bg-zinc-100 p-2 rounded">
-        <Link to="/" className="hover:text-sky-700">
-          home
+    <article className="space-y-10">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link
+          to="/writings"
+          className="text-sm text-zinc-500 transition-colors hover:text-zinc-900"
+        >
+          &larr; Back to writings
         </Link>
-        <span>/</span>
-        <Link to="/writings" className="hover:text-sky-700">
-          writings
-        </Link>
-        <span>/</span>
-        <span className="text-gray-700">{post.title}</span>
-        <span className="text-gray-400">[{LANG_LABELS[post.lang]}]</span>
         {alt && (
-          <Link
-            to="/writings/$slug"
-            params={{ slug: alt.slug }}
-            className="text-gray-400 hover:text-gray-600 hover:no-underline!"
-          >
-            [{LANG_LABELS[alt.lang]}]
-          </Link>
+          <div className="inline-flex items-center rounded-md border border-zinc-200 bg-zinc-50 p-0.5 text-xs">
+            <span className="rounded bg-white px-2 py-0.5 font-medium text-zinc-900 shadow-xs">
+              {LANG_LABELS[post.lang]}
+            </span>
+            <Link
+              to="/writings/$slug"
+              params={{ slug: alt.slug }}
+              title={`Read in ${LANG_NAMES[alt.lang] ?? alt.lang}`}
+              className="rounded px-2 py-0.5 font-medium text-zinc-500 transition-colors hover:text-zinc-900"
+            >
+              {LANG_LABELS[alt.lang]}
+            </Link>
+          </div>
         )}
-      </nav>
-      <header>
-        <h1 className="text-3xl font-bold">{post.title}</h1>
-        <time className="text-sm text-gray-500">
+      </div>
+
+      <header className="space-y-3 border-b border-zinc-200/80 pb-8">
+        <time dateTime={post.created_at} className="block text-sm tabular-nums text-zinc-500">
           {new Date(post.created_at).toLocaleDateString("en-US", {
             year: "numeric",
             month: "long",
             day: "numeric",
           })}
         </time>
+        <h1 className="text-2xl font-semibold leading-tight tracking-tight text-zinc-900 sm:text-3xl">
+          {post.title}
+        </h1>
+        {post.description && (
+          <p className="text-[16px] leading-relaxed text-zinc-500">{post.description}</p>
+        )}
       </header>
-      <div className="prose prose-gray dark:prose-invert max-w-none">
+
+      <div className="prose max-w-none">
         <Markdown
           components={{
             h1: createHeading("h1"),
@@ -185,6 +203,15 @@ function BlogPost() {
           {post.content}
         </Markdown>
       </div>
+
+      <footer className="border-t border-zinc-200/80 pt-8">
+        <Link
+          to="/writings"
+          className="text-sm text-zinc-500 transition-colors hover:text-zinc-900"
+        >
+          &larr; All writings
+        </Link>
+      </footer>
     </article>
   );
 }
