@@ -128,7 +128,14 @@ function slugify(text: string): string {
 }
 
 function createHeading(Tag: "h1" | "h2" | "h3") {
-  return function Heading({ children, ...props }: { children?: React.ReactNode }) {
+  return function Heading({
+    children,
+    node: _node,
+    ...props
+  }: {
+    children?: React.ReactNode;
+    node?: unknown;
+  }) {
     return (
       <Tag id={slugify(getTextFromChildren(children))} {...props}>
         {children}
@@ -193,7 +200,7 @@ function BlogPost() {
             h1: createHeading("h1"),
             h2: createHeading("h2"),
             h3: createHeading("h3"),
-            a: ({ href, children, ...props }) => (
+            a: ({ href, children, node: _node, ...props }) => (
               <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
                 {children}
               </a>

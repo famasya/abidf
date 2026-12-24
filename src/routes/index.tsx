@@ -35,6 +35,8 @@ export const Route = createFileRoute("/")({
         content:
           "Abid Famasya writes code, leads tech nerds, and builds things at the intersection of healthtech and NLP.",
       },
+    ],
+    links: [
       {
         rel: "canonical",
         href: "https://abidf.com/",

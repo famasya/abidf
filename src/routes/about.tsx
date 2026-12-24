@@ -40,6 +40,39 @@ export const Route = createFileRoute("/about")({
         href: "https://abidf.com/about",
       },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          url: "https://abidf.com/about",
+          mainEntity: {
+            "@type": "Person",
+            name: "Abid Famasya",
+            url: "https://abidf.com",
+            jobTitle: "CTO",
+            worksFor: {
+              "@type": "Organization",
+              name: "Trustmedis",
+              url: "https://trustmedis.com",
+            },
+            alumniOf: {
+              "@type": "CollegeOrUniversity",
+              name: "Institut Teknologi Sepuluh Nopember (ITS) Surabaya",
+            },
+            sameAs: [
+              "https://twitter.com/famasya",
+              "https://linkedin.com/in/abid-famasya",
+              "https://github.com/famasya",
+              "https://scholar.google.com/citations?user=JGNxsqcAAAAJ&hl=en",
+              "https://huggingface.co/abid",
+              "https://labs.nggalek.co",
+            ],
+          },
+        }),
+      },
+    ],
   }),
   component: RouteComponent,
 });

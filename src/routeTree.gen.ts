@@ -9,28 +9,19 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WritingsRouteImport } from './routes/writings'
-import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
-import { Route as AutomagicRouteImport } from './routes/automagic'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AutomagicRouteImport } from './routes/automagic'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
+import { Route as WritingsRouteImport } from './routes/writings'
+import { Route as ApiPostsRouteImport } from './routes/api/posts'
 import { Route as WritingsIndexRouteImport } from './routes/writings.index'
 import { Route as WritingsSlugRouteImport } from './routes/writings.$slug'
-import { Route as ApiPostsRouteImport } from './routes/api/posts'
 
-const WritingsRoute = WritingsRouteImport.update({
-  id: '/writings',
-  path: '/writings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
-  id: '/llms.txt',
-  path: '/llms.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AutomagicRoute = AutomagicRouteImport.update({
-  id: '/automagic',
-  path: '/automagic',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -38,9 +29,29 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AutomagicRoute = AutomagicRouteImport.update({
+  id: '/automagic',
+  path: '/automagic',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RssDotxmlRoute = RssDotxmlRouteImport.update({
+  id: '/rss.xml',
+  path: '/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WritingsRoute = WritingsRouteImport.update({
+  id: '/writings',
+  path: '/writings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPostsRoute = ApiPostsRouteImport.update({
+  id: '/api/posts',
+  path: '/api/posts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WritingsIndexRoute = WritingsIndexRouteImport.update({
@@ -53,17 +64,13 @@ const WritingsSlugRoute = WritingsSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => WritingsRoute,
 } as any)
-const ApiPostsRoute = ApiPostsRouteImport.update({
-  id: '/api/posts',
-  path: '/api/posts',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/automagic': typeof AutomagicRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/writings': typeof WritingsRouteWithChildren
   '/api/posts': typeof ApiPostsRoute
   '/writings/$slug': typeof WritingsSlugRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/automagic': typeof AutomagicRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/api/posts': typeof ApiPostsRoute
   '/writings/$slug': typeof WritingsSlugRoute
   '/writings': typeof WritingsIndexRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/automagic': typeof AutomagicRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/writings': typeof WritingsRouteWithChildren
   '/api/posts': typeof ApiPostsRoute
   '/writings/$slug': typeof WritingsSlugRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/automagic'
     | '/llms.txt'
+    | '/rss.xml'
     | '/writings'
     | '/api/posts'
     | '/writings/$slug'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/automagic'
     | '/llms.txt'
+    | '/rss.xml'
     | '/api/posts'
     | '/writings/$slug'
     | '/writings'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/automagic'
     | '/llms.txt'
+    | '/rss.xml'
     | '/writings'
     | '/api/posts'
     | '/writings/$slug'
@@ -126,31 +138,18 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AutomagicRoute: typeof AutomagicRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  RssDotxmlRoute: typeof RssDotxmlRoute
   WritingsRoute: typeof WritingsRouteWithChildren
   ApiPostsRoute: typeof ApiPostsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/writings': {
-      id: '/writings'
-      path: '/writings'
-      fullPath: '/writings'
-      preLoaderRoute: typeof WritingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/llms.txt': {
-      id: '/llms.txt'
-      path: '/llms.txt'
-      fullPath: '/llms.txt'
-      preLoaderRoute: typeof LlmsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/automagic': {
-      id: '/automagic'
-      path: '/automagic'
-      fullPath: '/automagic'
-      preLoaderRoute: typeof AutomagicRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -160,11 +159,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/automagic': {
+      id: '/automagic'
+      path: '/automagic'
+      fullPath: '/automagic'
+      preLoaderRoute: typeof AutomagicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rss.xml': {
+      id: '/rss.xml'
+      path: '/rss.xml'
+      fullPath: '/rss.xml'
+      preLoaderRoute: typeof RssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/writings': {
+      id: '/writings'
+      path: '/writings'
+      fullPath: '/writings'
+      preLoaderRoute: typeof WritingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/posts': {
+      id: '/api/posts'
+      path: '/api/posts'
+      fullPath: '/api/posts'
+      preLoaderRoute: typeof ApiPostsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/writings/': {
@@ -180,13 +207,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/writings/$slug'
       preLoaderRoute: typeof WritingsSlugRouteImport
       parentRoute: typeof WritingsRoute
-    }
-    '/api/posts': {
-      id: '/api/posts'
-      path: '/api/posts'
-      fullPath: '/api/posts'
-      preLoaderRoute: typeof ApiPostsRouteImport
-      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -210,6 +230,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AutomagicRoute: AutomagicRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  RssDotxmlRoute: RssDotxmlRoute,
   WritingsRoute: WritingsRouteWithChildren,
   ApiPostsRoute: ApiPostsRoute,
 }

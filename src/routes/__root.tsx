@@ -1,5 +1,10 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { HeadContent, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
+import {
+  HeadContent,
+  Scripts,
+  createRootRouteWithContext,
+  useMatches,
+} from "@tanstack/react-router";
 import Footer from "../components/footer";
 import Header from "../components/header";
 import appCss from "../styles.css?url";
@@ -43,6 +48,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: "Abid Famasya RSS Feed",
+        href: "https://abidf.com/rss.xml",
+      },
+      {
+        rel: "alternate",
+        type: "text/markdown",
+        title: "LLMs.txt",
+        href: "https://abidf.com/llms.txt",
+      },
     ],
     scripts: [
       {
@@ -62,6 +79,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "https://linkedin.com/in/abid-famasya",
               "https://github.com/famasya",
               "https://scholar.google.com/citations?user=JGNxsqcAAAAJ&hl=en",
+              "https://huggingface.co/abid",
+              "https://labs.nggalek.co",
             ],
           },
         }),
@@ -72,8 +91,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const matches = useMatches();
+  const activeLang = matches.reduce<string>((lang, match) => {
+    const data = match.loaderData;
+    if (
+      data &&
+      typeof data === "object" &&
+      "lang" in data &&
+      (data.lang === "id" || data.lang === "en")
+    ) {
+      return data.lang;
+    }
+    return lang;
+  }, "en");
+
   return (
-    <html lang="en">
+    <html lang={activeLang}>
       <head>
         <HeadContent />
       </head>
