@@ -30,6 +30,7 @@ export const Route = createFileRoute("/llms.txt")({
 - [About](https://abidf.com/about)
 - [Automagic Systems](https://abidf.com/automagic)
 - [Writings](https://abidf.com/writings)
+- [Starred](https://abidf.com/starred)
 
 ## Machine-Readable Endpoints
 - [RSS Feed](https://abidf.com/rss.xml)

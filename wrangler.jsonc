@@ -15,5 +15,16 @@
       "custom_domain": true
     }
   ],
-  "main": "@tanstack/react-start/server-entry",
+  "main": "./src/server.ts",
+  "triggers": {
+    "crons": [
+      "0 1 * * *"
+    ]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "STARRED_KV",
+      "id": "1ee3e4f6a24d442fb4455a892f2bb474"
+    }
+  ]
 }

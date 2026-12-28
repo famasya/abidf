@@ -13,6 +13,7 @@ const config = defineConfig({
       prerender: {
         enabled: true,
         crawlLinks: true,
+        filter: ({ path }) => path !== '/starred',
       },
       sitemap: {
         enabled: true,

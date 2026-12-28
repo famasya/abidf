@@ -5,7 +5,25 @@ const links = [
   { to: "/about", label: "About" },
   { to: "/automagic", label: "Automagic" },
   { to: "/writings", label: "Writings" },
+  { to: "/starred", label: "Starred", icon: "star" as const },
 ];
+
+function StarIcon({ active }: { active: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill={active ? "currentColor" : "none"}
+      stroke="currentColor"
+      strokeWidth={active ? "1" : "1.5"}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={`h-3.5 w-3.5 shrink-0 transition-colors ${active ? "text-amber-400" : ""}`}
+    >
+      <path d="M8 1.75l1.93 3.91 4.32.63-3.12 3.04.74 4.3L8 11.6l-3.87 2.03.74-4.3-3.12-3.04 4.32-.63L8 1.75z" />
+    </svg>
+  );
+}
 
 export default function Header() {
   return (
@@ -28,9 +46,14 @@ export default function Header() {
             inactiveProps={{
               className: "text-zinc-500 hover:text-zinc-900",
             }}
-            className="text-sm transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm transition-colors"
           >
-            {link.label}
+            {({ isActive }) => (
+              <>
+                {link.icon === "star" && <StarIcon active={isActive} />}
+                <span>{link.label}</span>
+              </>
+            )}
           </Link>
         ))}
       </nav>
